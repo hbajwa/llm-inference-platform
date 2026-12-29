@@ -1,15 +1,13 @@
-
 from fastapi import FastAPI
-from pydantic import BaseModel
 
-from app.services.chat_service import create_chat_completion
-
-app = FastAPI()
+from app.api.routes.chat import router as chat_router
 
 
-class ChatRequest(BaseModel):
-    message: str
-    model: str = "demo-model"
+app = FastAPI(
+    title="LLM Inference Platform",
+    description="A multi-provider LLM inference gateway",
+    version="0.1.0"
+)
 
 
 @app.get("/health")
@@ -17,11 +15,4 @@ def health_check():
     return {"status": "healthy"}
 
 
-@app.post("/v1/chat/completions")
-def chat_completions(request: ChatRequest):
-    result = create_chat_completion(
-        message=request.message,
-        model=request.model
-    )
-
-    return result
+app.include_router(chat_router)
