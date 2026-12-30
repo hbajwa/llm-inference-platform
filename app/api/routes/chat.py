@@ -1,5 +1,7 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+from app.schemas.chat import ChatRequest, ChatResponse
+
 
 from app.services.chat_service import create_chat_completion
 
@@ -10,9 +12,8 @@ router = APIRouter(
 )
 
 
-class ChatRequest(BaseModel):
-    message: str
-    model: str = "demo-model"
+
+
 
 
 @router.post("/chat/completions")
