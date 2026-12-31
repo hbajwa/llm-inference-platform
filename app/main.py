@@ -1,4 +1,4 @@
-
+from app.monitoring.logging_config import configure_logging
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException
@@ -33,6 +33,9 @@ tracer_provider.add_span_processor(
 )
 
 trace.set_tracer_provider(tracer_provider)
+
+configure_logging()
+
 
 # Create FastAPI application
 app = FastAPI(
